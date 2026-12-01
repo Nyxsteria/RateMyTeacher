@@ -8,6 +8,7 @@ const passwordField = document.getElementById("password");
 const togglePassword = document.querySelector(".toggle-password");
 const message = document.getElementById("login-message");
 const csrfField = document.getElementById("csrf-token-login");
+const submitButton = form.querySelector('button[type="submit"]');
 
 function selectRole(role) {
     const isTeacher = role === "Teacher";
@@ -20,6 +21,7 @@ function selectRole(role) {
         ? "Sign in to manage your profile, monitor reviews and view feedback."
         : "Sign in to review teachers, write feedback and manage your account.";
     registerLink.textContent = isTeacher ? "Create Teacher Account" : "Create Student Account";
+    // Both account types register at the HTML form; the query string preselects the role.
     registerLink.href = isTeacher ? "register.html?role=teacher" : "register.html";
 }
 
@@ -27,21 +29,36 @@ studentTab.addEventListener("click", () => selectRole("Student"));
 teacherTab.addEventListener("click", () => selectRole("Teacher"));
 
 async function loadCsrfToken() {
+    submitButton.disabled = true;
     try {
-        const response = await fetch("../php/csrf-token.php", { credentials: "same-origin" });
+        const response = await fetch("../php/csrf-token.php", {
+            credentials: "same-origin",
+            cache: "no-store",
+            headers: { Accept: "application/json" },
+        });
         const data = await response.json();
-        if (!response.ok || !data.success) throw new Error("Could not initialize the secure login form.");
+        if (!response.ok || !data.success || !data.csrf_token) {
+            throw new Error("Could not initialize the secure login form.");
+        }
         csrfField.value = data.csrf_token;
+        submitButton.disabled = false;
+        return true;
     } catch (error) {
-        message.textContent = "Unable to connect to the server. Please reload and try again.";
-        form.querySelector("button[type=submit]").disabled = true;
+        csrfField.value = "";
+        message.textContent = "Unable to initialize the secure form. Please reload and try again.";
+        return false;
     }
 }
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!csrfField.value) {
+        message.textContent = "The security token is not ready. Please try again.";
+        await loadCsrfToken();
+        return;
+    }
+
     message.textContent = "Signing in…";
-    const submitButton = form.querySelector("button[type=submit]");
     submitButton.disabled = true;
 
     try {
@@ -49,6 +66,7 @@ form.addEventListener("submit", async (event) => {
             method: "POST",
             body: new FormData(form),
             credentials: "same-origin",
+            cache: "no-store",
             headers: { Accept: "application/json" },
         });
         const data = await response.json();
@@ -57,7 +75,9 @@ form.addEventListener("submit", async (event) => {
             window.location.assign(data.redirect);
             return;
         }
-        if (response.status === 403) await loadCsrfToken();
+        if (response.status === 403) {
+            await loadCsrfToken();
+        }
     } catch (error) {
         message.textContent = "Unable to connect to the server. Please try again.";
     } finally {

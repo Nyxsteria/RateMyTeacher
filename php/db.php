@@ -2,15 +2,11 @@
 
 declare(strict_types=1);
 
-$host = getenv('DB_HOST') ?: 'localhost';
-$dbname = getenv('DB_NAME');
-$user = getenv('DB_USER');
-$password = getenv('DB_PASSWORD');
-
-if ($dbname === false || $dbname === '' || $user === false || $user === '' || $password === false) {
-    error_log('Database configuration is incomplete. Set DB_NAME, DB_USER, and DB_PASSWORD.');
-    throw new RuntimeException('Database configuration is incomplete.');
-}
+// Keep these values aligned with the MySQL account configured on the LAMP server.
+$host = 'localhost';
+$dbname = '367163';
+$user = '367163';
+$password = 'worth';
 
 try {
     $pdo = new PDO(
@@ -24,6 +20,7 @@ try {
         ]
     );
 } catch (PDOException $e) {
+    // Keep connection details out of the response; use the PHP error log for diagnosis.
     error_log('Database connection failed: ' . $e->getMessage());
-    throw new RuntimeException('Database connection failed.');
+    throw new RuntimeException('Database connection failed.', 0, $e);
 }
