@@ -11,7 +11,7 @@ const submitButton = form.querySelector('button[type="submit"]');
 
 function selectRole(role) {
     const isTeacher = role === "Teacher";
-n    roleField.value = isTeacher ? "Teacher" : "Student";
+    roleField.value = isTeacher ? "Teacher" : "Student";
     studentTab.classList.toggle("active", !isTeacher);
     teacherTab.classList.toggle("active", isTeacher);
     studentTab.setAttribute("aria-pressed", String(!isTeacher));
