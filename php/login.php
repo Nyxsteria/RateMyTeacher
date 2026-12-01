@@ -9,26 +9,25 @@ require_once __DIR__ . '/session.php';
 header('Cache-Control: no-store, private');
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
     jsonRespond(405, ['success' => false, 'message' => 'Invalid request.']);
 }
 
 if (!isset($_POST['csrf_token'], $_SESSION['csrf_token']) ||
     !hash_equals((string) $_SESSION['csrf_token'], (string) $_POST['csrf_token'])) {
-    jsonRespond(403, ['success' => false, 'message' => 'Invalid or missing security token.']);
+    jsonRespond(403, ['success' => false, 'message' => 'Your session expired. Refresh the page and try again.']);
 }
 
 $email = strtolower(trim((string) ($_POST['email'] ?? '')));
 $password = (string) ($_POST['password'] ?? '');
 $role = trim((string) ($_POST['role'] ?? 'Student'));
 
-if ($email === '' || $password === '' || $role === '') {
+if ($email === '' || $password === '') {
     jsonRespond(400, ['success' => false, 'message' => 'Email address and password are required.']);
 }
-
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     jsonRespond(400, ['success' => false, 'message' => 'Enter a valid email address.']);
 }
-
 if (!in_array($role, ['Student', 'Teacher'], true)) {
     jsonRespond(400, ['success' => false, 'message' => 'Invalid account type.']);
 }
@@ -46,10 +45,7 @@ try {
     $user = $stmt->fetch();
 
     if (!$user || !password_verify($password, (string) $user['password'])) {
-        jsonRespond(401, [
-            'success' => false,
-            'message' => 'Email address, password or account type is incorrect.',
-        ]);
+        jsonRespond(401, ['success' => false, 'message' => 'Email address, password or account type is incorrect.']);
     }
 
     session_regenerate_id(true);
@@ -58,7 +54,6 @@ try {
     $_SESSION['username'] = (string) $user['username'];
     $_SESSION['email'] = (string) $user['email'];
     $_SESSION['role'] = (string) $user['role'];
-
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
     jsonRespond(200, [
@@ -68,5 +63,5 @@ try {
     ]);
 } catch (Throwable $e) {
     error_log('Login request failed: ' . $e->getMessage());
-    jsonRespond(500, ['success' => false, 'message' => 'Unable to sign in right now.']);
+    jsonRespond(500, ['success' => false, 'message' => 'Unable to sign in right now. Check the server database configuration.']);
 }

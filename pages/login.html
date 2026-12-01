@@ -10,7 +10,7 @@
 </head>
 <body>
     <div class="background-overlay">
-        <div class="login-card">
+        <main class="login-card">
             <div class="login-switch" role="group" aria-label="Choose account type">
                 <button type="button" id="student-tab" class="active" aria-pressed="true">Student Login</button>
                 <button type="button" id="teacher-tab" aria-pressed="false">Teacher Login</button>
@@ -22,7 +22,7 @@
                 <p class="subtitle" id="login-description">Sign in to review teachers, write feedback and manage your account.</p>
 
                 <form id="login-form" action="../php/login.php" method="POST">
-                    <input type="hidden" name="csrf_token" id="csrf-token-login" value="{{CSRF_TOKEN}}">
+                    <input type="hidden" name="csrf_token" id="csrf-token-login" value="">
                     <input type="hidden" name="role" id="role" value="Student">
 
                     <label for="email">Email Address</label>
@@ -40,13 +40,14 @@
 
                     <button type="submit" class="login-btn">Sign In</button>
                 </form>
+                <p id="login-message" class="form-message" role="alert" aria-live="polite"></p>
 
                 <div class="divider"></div>
                 <div class="account-links">
                     <a id="register-link" href="register.html">Create Student Account</a>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
 </body>
 </html>
