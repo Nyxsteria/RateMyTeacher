@@ -1,99 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your Rate My Teacher account.">
+    <title>Rate My Teacher - Create Account</title>
 
-    <title>Create Account</title>
-
-    <link rel="stylesheet" href="css/create-account.css">
-
-    <script src="scripts/create-account.js" defer></script>
-
-
+    <link rel="stylesheet" href="../styles/register.css">
+    <script src="../scripts/register.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
+    <div class="background-overlay">
+        <main class="register-card">
+            <div class="register-switch" role="group" aria-label="Choose account type">
+                <button type="button" id="student-tab" class="active" aria-pressed="true">Student</button>
+                <button type="button" id="teacher-tab" aria-pressed="false">Teacher</button>
+            </div>
 
-    <form id="create-account-form">
+            <div class="register-content">
+                <p class="site-title">RATE MY TEACHER</p>
+                <h1>Create your account</h1>
+                <p class="subtitle" id="register-description">Join as a student to review teachers and share feedback.</p>
 
-        <div class="form-header">
+                <form id="register-form" method="post">
+                    <input type="hidden" name="role" id="role" value="Student">
 
-            <h1>Create Account</h1>
+                    <div class="name-fields">
+                        <div class="field">
+                            <label for="first-name">First name</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                                <input type="text" id="first-name" name="first_name" placeholder="First name" autocomplete="given-name" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="last-name">Last name</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                                <input type="text" id="last-name" name="last_name" placeholder="Last name" autocomplete="family-name" required>
+                            </div>
+                        </div>
+                    </div>
 
-            <p>
-                Create your account to access the portal.
-            </p>
+                    <label for="email">Email address</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email" required>
+                    </div>
 
-        </div>
+                    <label for="password">Password</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" required>
+                    </div>
 
-        <label for="username">
-            Username
-        </label>
+                    <button type="submit" class="register-btn">Create account</button>
+                </form>
 
-        <input
-            type="text"
-            id="username"
-            name="username"
-            placeholder="Enter a username"
-            required
-        >
-
-        <label for="password">
-            Password
-        </label>
-
-        <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Enter a password"
-            required
-        >
-
-        <button type="submit">
-            Create Account
-        </button>
-
-        <div class="login-link">
-
-            <a href="login.html">
-                Already have an account? Login
-            </a>
-
-        </div>
-
-    </form>
-
-    <!-- Success / Error Popup -->
-
-    <div
-        id="popup"
-        class="popup hidden"
-    >
-
-        <div class="popup-content">
-
-            <h2 id="popup-title">
-                Notification
-            </h2>
-
-            <p id="popup-message">
-                Message goes here.
-            </p>
-
-            <button
-                id="popup-button"
-                type="button"
-            >
-                Continue
-            </button>
-
-        </div>
-
+                <div class="divider"></div>
+                <p class="account-links">Already have an account? <a href="login.html">Sign in</a></p>
+            </div>
+        </main>
     </div>
-
 </body>
 </html>

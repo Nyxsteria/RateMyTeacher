@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("../images/classroom.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.background-overlay {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.register-card {
+    width: 560px;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.register-switch {
+    display: flex;
+}
+
+.register-switch button {
+    flex: 1;
+    border: 0;
+    padding: 18px;
+    background: #edf2f7;
+    color: #111827;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.register-switch button:hover {
+    background: #dbeafe;
+}
+
+.register-switch button.active {
+    background: #2563eb;
+    color: #fff;
+}
+
+.register-switch button:focus-visible,
+.register-btn:focus-visible,
+a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.register-content {
+    padding: 40px;
+}
+
+.site-title {
+    margin-bottom: 15px;
+    color: #2563eb;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+h1 {
+    margin-bottom: 10px;
+    color: #111827;
+    font-size: 2.2rem;
+}
+
+.subtitle {
+    margin-bottom: 26px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.name-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 13px 18px;
+    border: 2px solid #e5e7eb;
+    border-radius: 50px;
+    transition: border-color 0.3s;
+}
+
+.input-box:focus-within {
+    border-color: #2563eb;
+}
+
+.input-box i {
+    color: #6b7280;
+}
+
+.input-box input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #111827;
+    font-size: 0.95rem;
+}
+
+.input-box input::placeholder {
+    color: #9ca3af;
+}
+
+.register-btn {
+    width: 100%;
+    border: 0;
+    padding: 15px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+}
+
+.divider {
+    height: 1px;
+    margin: 26px 0;
+    background: #d1d5db;
+}
+
+.account-links {
+    color: #6b7280;
+    text-align: center;
+}
+
+.account-links a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.account-links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .background-overlay {
+        padding: 1rem;
+    }
+
+    .register-content {
+        padding: 30px 24px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .name-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
