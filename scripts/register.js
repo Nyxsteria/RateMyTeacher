@@ -33,23 +33,24 @@ async function loadCsrfToken() {
             headers: { Accept: "application/json" },
         });
         const data = await response.json();
+
         if (!response.ok || !data.success || !data.csrf_token) {
-            throw new Error("Could not initialize the secure registration form.");
+            throw new Error("Could not initialize the registration form.");
         }
+
         csrfField.value = data.csrf_token;
         submitButton.disabled = false;
-        return true;
     } catch (error) {
         csrfField.value = "";
-        message.textContent = "Unable to initialize the secure form. Please reload and try again.";
-        return false;
+        message.textContent = "Unable to initialize the secure form. Reload the page and try again.";
     }
 }
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
     if (!csrfField.value) {
-        message.textContent = "The security token is not ready. Please try again.";
+        message.textContent = "The security token is not ready. Reloading it now…";
         await loadCsrfToken();
         return;
     }
@@ -65,13 +66,13 @@ form.addEventListener("submit", async (event) => {
             cache: "no-store",
             headers: { Accept: "application/json" },
         });
+
         const data = await response.json();
         message.textContent = data.message || "Unable to create the account.";
 
         if (response.ok && data.success) {
             form.reset();
             selectRole("Student");
-            // register.php rotates the CSRF token after a successful insert.
             await loadCsrfToken();
         } else if (response.status === 403) {
             await loadCsrfToken();
