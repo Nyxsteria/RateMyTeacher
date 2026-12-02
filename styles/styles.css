@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.45),
+        rgba(0,0,0,0.45)
+    ),
+    url("../images/classroom.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    color:white;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+header{
+    width:100%;
+
+    background:rgba(255,255,255,0.95);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+        0 4px 20px rgba(0,0,0,.10);
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+
+    padding:1rem 2rem;
+}
+
+nav ul{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+
+    gap:2rem;
+
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+
+    color:#2563eb;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#1d4ed8;
+}
+
+/* ==========================================
+   WELCOME CARD
+========================================== */
+
+.site-title{
+
+    width:min(900px, 90%);
+
+    margin:6rem auto;
+
+    background:rgba(255,255,255,0.97);
+
+    color:#111827;
+
+    padding:3rem;
+
+    border-radius:24px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.25);
+}
+
+.site-title h1{
+
+    font-size:3rem;
+
+    margin-bottom:1rem;
+
+    line-height:1.2;
+}
+
+#first_name{
+    color:#2563eb;
+}
+
+.site-title p{
+
+    font-size:1.1rem;
+
+    color:#6b7280;
+}
+
+.site-title strong{
+    color:#2563eb;
+}
+
+/* ==========================================
+   DASHBOARD SECTION
+========================================== */
+
+.dashboard{
+
+    width:min(1200px,90%);
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(280px,1fr));
+
+    gap:2rem;
+}
+
+.card{
+
+    background:rgba(255,255,255,.97);
+
+    color:#111827;
+
+    border-radius:20px;
+
+    padding:2rem;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.15);
+}
+
+.card h2{
+
+    color:#2563eb;
+
+    margin-bottom:1rem;
+}
+
+.card p{
+    color:#6b7280;
+    line-height:1.6;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn{
+
+    display:inline-block;
+
+    margin-top:1rem;
+
+    padding:12px 24px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    transition:0.3s;
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 10px 20px rgba(37,99,235,.25);
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+    nav ul{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .site-title{
+        margin:3rem auto;
+        padding:2rem;
+    }
+
+    .site-title h1{
+        font-size:2rem;
+    }
+}
