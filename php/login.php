@@ -36,7 +36,7 @@ try {
     require __DIR__ . '/db.php';
 
     $stmt = $pdo->prepare(
-        'SELECT id, username, email, password, role, account_status
+        'SELECT id, first_name, username, email, password, role, account_status
          FROM users
          WHERE email = ? AND role = ? AND account_status = ?
          LIMIT 1'
