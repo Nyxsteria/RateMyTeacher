@@ -59,7 +59,7 @@ try {
     jsonRespond(200, [
         'success' => true,
         'message' => 'Signed in successfully.',
-        'redirect' => '../pages/home.html',
+        'redirect' => '../pages/home.php',
     ]);
 } catch (Throwable $e) {
     error_log('Login request failed: ' . $e->getMessage());
