@@ -87,6 +87,24 @@ try {
     error_log('Review dashboard load failed: ' . $e->getMessage());
     $pageError = 'Review data could not be loaded. Check the database connection and try again.';
 }
+
+$reviewsPerPage = 3;
+$reviewCount = count($ownReviews);
+$reviewPageCount = max(1, (int) ceil($reviewCount / $reviewsPerPage));
+$requestedReviewPage = filter_var($_GET['review_page'] ?? 1, FILTER_VALIDATE_INT);
+$reviewPage = $requestedReviewPage !== false && $requestedReviewPage > 0
+    ? min($requestedReviewPage, $reviewPageCount)
+    : 1;
+
+if (!$isTeacher) {
+    $ownReviews = array_slice($ownReviews, ($reviewPage - 1) * $reviewsPerPage, $reviewsPerPage);
+}
+
+$reviewQuery = $_GET;
+$reviewQuery['review_page'] = max(1, $reviewPage - 1);
+$previousReviewUrl = 'home.php?' . http_build_query($reviewQuery);
+$reviewQuery['review_page'] = min($reviewPageCount, $reviewPage + 1);
+$nextReviewUrl = 'home.php?' . http_build_query($reviewQuery);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -240,7 +258,7 @@ try {
                     <h2>Your reviews</h2>
                     <p>Pending reviews are visible only to you and the reviewed teacher; accepted reviews can appear in search.</p>
                 </div>
-                <?php if ($ownReviews === []): ?>
+                <?php if ($reviewCount === 0): ?>
                     <p id="student-empty-state" class="empty-state" role="status">Your submitted reviews will appear here.</p>
                 <?php else: ?>
                     <ul id="student-review-list" class="review-list">
@@ -260,6 +278,23 @@ try {
                             </li>
                         <?php endforeach; ?>
                     </ul>
+                    <?php if ($reviewPageCount > 1): ?>
+                        <nav class="review-pagination" aria-label="Your review pages">
+                            <?php if ($reviewPage > 1): ?>
+                                <a class="pagination-button" href="<?= $escape($previousReviewUrl) ?>">Previous</a>
+                            <?php else: ?>
+                                <span class="pagination-button" aria-disabled="true">Previous</span>
+                            <?php endif; ?>
+                            <span class="pagination-status" aria-live="polite">
+                                <?= (($reviewPage - 1) * $reviewsPerPage) + 1 ?>–<?= min($reviewPage * $reviewsPerPage, $reviewCount) ?> of <?= $reviewCount ?>
+                            </span>
+                            <?php if ($reviewPage < $reviewPageCount): ?>
+                                <a class="pagination-button" href="<?= $escape($nextReviewUrl) ?>">Next 3</a>
+                            <?php else: ?>
+                                <span class="pagination-button" aria-disabled="true">Next 3</span>
+                            <?php endif; ?>
+                        </nav>
+                    <?php endif; ?>
                 <?php endif; ?>
             </article>
         </section>
