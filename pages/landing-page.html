@@ -3,32 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rate My Teacher</title>
+    <meta name="description" content="Share thoughtful feedback about teaching and help build a more supportive learning community with RateMyTeacher.">
+    <meta name="theme-color" content="#173b68">
+    <title>RateMyTeacher | Better feedback, better learning</title>
     <link rel="stylesheet" href="../styles/styles.css">
 </head>
-
 <body>
-    <header>
+    <header class="site-header">
         <nav class="top-nav" aria-label="Main navigation">
-            <a class="brand" href="home.php">RateMyTeacher</a>
-                <ul>
-                    <li><a href="home.php" aria-current="page">Dashboard</a></li>
-                    <li><a href="profile.php">Profile</a></li>
-                    <li><a href="../php/logout.php">Log out</a></li>
-                </ul>
+            <a class="brand" href="landing-page.html" aria-label="RateMyTeacher home">RateMyTeacher</a>
+            <ul>
+                <li><a href="#how-it-works">How it works</a></li>
+                <li><a href="#our-approach">Our approach</a></li>
+                <li><a href="login.html">Log in</a></li>
+                <li><a class="cta-button nav-cta" href="register.html">Get started</a></li>
+            </ul>
         </nav>
     </header>
 
-<main>
-    <section class="landing-section">
-        <h1>Welcome to Rate My Teacher</h1>
-        <p>Discover and share your experiences with teachers. Rate, review, and help others make informed decisions.</p>
-        <a href="register.html" class="cta-button">Get Started</a>
-    </section>
-</main>
-</body>
+    <main id="main-content">
+        <section class="landing-section" aria-labelledby="hero-title">
+            <p class="eyebrow">A more thoughtful way to share feedback</p>
+            <h1 id="hero-title">Better conversations about teaching start here.</h1>
+            <p class="hero-copy">RateMyTeacher helps students share constructive experiences and helps educators understand what supports learning. Make your voice useful, respectful, and part of a stronger learning community.</p>
+            <div class="hero-actions">
+                <a class="cta-button" href="register.html">Create your account</a>
+                <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">&darr;</span></a>
+            </div>
+            <p class="hero-note">Thoughtful feedback. Respectful community. Better learning.</p>
+        </section>
 
-<footer>
-    <p>&copy; 2026 Rate My Teacher. All rights reserved.</p>
-</footer>
+        <section class="content-section" id="how-it-works" aria-labelledby="how-it-works-title">
+            <header class="section-heading">
+                <p class="eyebrow">Simple by design</p>
+                <h2 id="how-it-works-title">Turn your experience into constructive feedback</h2>
+                <p>Share what happened, explain what helped, and keep the focus on learning.</p>
+            </header>
+            <ol class="steps-grid">
+                <li>
+                    <article class="info-card">
+                        <span class="step-number" aria-hidden="true">01</span>
+                        <h3>Create an account</h3>
+                        <p>Join the community and use the features available for your role.</p>
+                    </article>
+                </li>
+                <li>
+                    <article class="info-card">
+                        <span class="step-number" aria-hidden="true">02</span>
+                        <h3>Share a specific experience</h3>
+                        <p>Describe your learning experience clearly, with examples and useful context.</p>
+                    </article>
+                </li>
+                <li>
+                    <article class="info-card">
+                        <span class="step-number" aria-hidden="true">03</span>
+                        <h3>Help encourage improvement</h3>
+                        <p>Keep feedback fair and actionable so it can support reflection and better learning.</p>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section approach-section" id="our-approach" aria-labelledby="approach-title">
+            <div class="approach-copy">
+                <p class="eyebrow">Our community values</p>
+                <h2 id="approach-title">Feedback should help people grow.</h2>
+                <p>Ratings are only one part of the picture. The most useful feedback is honest, specific, and considerate of the people and learning environments it describes.</p>
+            </div>
+            <ul class="values-list" aria-label="Community feedback principles">
+                <li><strong>Be constructive</strong><span>Focus on actions and learning experiences, not personal attacks.</span></li>
+                <li><strong>Be specific</strong><span>Explain the context behind your perspective and what made a difference.</span></li>
+                <li><strong>Be respectful</strong><span>Write with care and contribute to a safe, useful community.</span></li>
+            </ul>
+        </section>
+
+        <section class="closing-cta" aria-labelledby="closing-title">
+            <h2 id="closing-title">Ready to make your feedback count?</h2>
+            <p>Join RateMyTeacher and help make conversations about teaching more thoughtful.</p>
+            <a class="cta-button" href="register.html">Get started today</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 RateMyTeacher. All rights reserved.</p>
+        <p>Built around respectful feedback and better learning.</p>
+    </footer>
+</body>
 </html>
