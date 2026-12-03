@@ -1,230 +1,197 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
-body{
-    min-height:100vh;
-
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
     background:
-    linear-gradient(
-        rgba(0,0,0,0.45),
-        rgba(0,0,0,0.45)
-    ),
-    url("../images/classroom.jpg");
-
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-
-    color:white;
+        linear-gradient(135deg, rgba(10, 24, 49, 0.78), rgba(23, 55, 92, 0.55)),
+        url("../images/classroom.jpg") center / cover no-repeat fixed;
 }
 
-/* ==========================================
-   NAVIGATION
-========================================== */
-
-header{
-    width:100%;
-
-    background:rgba(255,255,255,0.95);
-
-    backdrop-filter:blur(10px);
-
-    box-shadow:
-        0 4px 20px rgba(0,0,0,.10);
+header {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 4px 24px rgba(13, 30, 55, 0.12);
+    position: relative;
+    z-index: 1;
 }
 
-nav{
-    max-width:1200px;
-    margin:auto;
-
-    padding:1rem 2rem;
+.top-nav {
+    width: min(1200px, 100%);
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
 }
 
-nav ul{
-    display:flex;
-    justify-content:flex-end;
-    align-items:center;
-
-    gap:2rem;
-
-    list-style:none;
+.top-nav .brand {
+    color: #173b68;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
 }
 
-nav a{
-    text-decoration:none;
-
-    color:#2563eb;
-
-    font-weight:600;
-
-    transition:0.3s;
+.top-nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    list-style: none;
 }
 
-nav a:hover{
-    color:#1d4ed8;
+.top-nav a {
+    color: #52657b;
+    font-size: 0.94rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 180ms ease, background-color 180ms ease;
 }
 
-/* ==========================================
-   WELCOME CARD
-========================================== */
-
-.site-title{
-
-    width:min(900px, 90%);
-
-    margin:6rem auto;
-
-    background:rgba(255,255,255,0.97);
-
-    color:#111827;
-
-    padding:3rem;
-
-    border-radius:24px;
-
-    box-shadow:
-        0 20px 60px rgba(0,0,0,.25);
+.top-nav a:hover,
+.top-nav a:focus-visible,
+.top-nav a[aria-current="page"] {
+    color: #1769aa;
 }
 
-.site-title h1{
-
-    font-size:3rem;
-
-    margin-bottom:1rem;
-
-    line-height:1.2;
+.top-nav a:focus-visible,
+.cta-button:focus-visible {
+    outline: 3px solid #f4b942;
+    outline-offset: 4px;
 }
 
-#first_name{
-    color:#2563eb;
+main {
+    width: 100%;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(3rem, 9vw, 7rem) 1.5rem;
 }
 
-.site-title p{
-
-    font-size:1.1rem;
-
-    color:#6b7280;
+.landing-section {
+    width: min(850px, 100%);
+    padding: clamp(2.25rem, 7vw, 5rem);
+    color: #17314f;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 28px;
+    box-shadow: 0 28px 80px rgba(5, 20, 40, 0.32);
+    backdrop-filter: blur(12px);
+    animation: welcome-in 650ms ease-out both;
 }
 
-.site-title strong{
-    color:#2563eb;
+.landing-section h1 {
+    max-width: 700px;
+    margin: 0 auto 1.25rem;
+    color: #173b68;
+    font-size: clamp(2.35rem, 6vw, 4.35rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
 }
 
-/* ==========================================
-   DASHBOARD SECTION
-========================================== */
-
-.dashboard{
-
-    width:min(1200px,90%);
-    margin:auto;
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(auto-fit,minmax(280px,1fr));
-
-    gap:2rem;
+.landing-section p {
+    max-width: 620px;
+    margin: 0 auto 2rem;
+    color: #5c6e82;
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    line-height: 1.8;
 }
 
-.card{
-
-    background:rgba(255,255,255,.97);
-
-    color:#111827;
-
-    border-radius:20px;
-
-    padding:2rem;
-
-    box-shadow:
-        0 10px 30px rgba(0,0,0,.15);
-}
-
-.card h2{
-
-    color:#2563eb;
-
-    margin-bottom:1rem;
-}
-
-.card p{
-    color:#6b7280;
-    line-height:1.6;
-}
-
-/* ==========================================
-   BUTTONS
-========================================== */
-
-.btn{
-
-    display:inline-block;
-
-    margin-top:1rem;
-
-    padding:12px 24px;
-
-    border-radius:50px;
-
-    text-decoration:none;
-
-    color:white;
-
-    background:
-        linear-gradient(
-            135deg,
-            #0e1b38,
-            #3d4a5f
-        );
-
-    transition:0.3s;
-}
-
-.btn:hover{
-
-    transform:translateY(-2px);
-
-    box-shadow:
-        0 10px 20px rgba(37,99,235,.25);
-}
-
-footer{
-    margin-top:4rem;
-    padding:2rem;
-    text-align:center;
-    color:#2563eb;
-    font-size:.9rem;
-    background-color: white;
-    transform: translateY(99%);
+.cta-button {
+    display: inline-flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 2rem;
+    color: #fff;
+    background: linear-gradient(135deg, #1769aa, #244c86);
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(23, 105, 170, 0.27);
+    font-size: 1rem;
     font-weight: 600;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
+.cta-button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #125b98, #1d4074);
+    box-shadow: 0 14px 30px rgba(23, 105, 170, 0.34);
+}
 
+footer {
+    width: 100%;
+    padding: 1.25rem 1rem;
+    color: #64758a;
+    background: rgba(255, 255, 255, 0.96);
+    font-size: 0.88rem;
+    text-align: center;
+}
 
-/* ==========================================
-   MOBILE
-========================================== */
+footer p {
+    margin: 0;
+}
 
-@media(max-width:768px){
-
-    nav ul{
-        justify-content:center;
-        flex-wrap:wrap;
+@keyframes welcome-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
     }
 
-    .site-title{
-        margin:3rem auto;
-        padding:2rem;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .top-nav {
+        min-height: auto;
+        padding: 1rem 1.25rem;
+        flex-direction: column;
+        gap: 0.75rem;
     }
 
-    .site-title h1{
-        font-size:2rem;
+    .top-nav ul {
+        width: 100%;
+        justify-content: center;
+        gap: clamp(1rem, 6vw, 1.75rem);
+    }
+
+    .top-nav a {
+        font-size: 0.88rem;
+    }
+
+    main {
+        padding: 3rem 1rem;
+    }
+
+    .landing-section {
+        border-radius: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
