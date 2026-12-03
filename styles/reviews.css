@@ -1,96 +1,72 @@
 
-/* Keep the student activity panel aligned with the review form and give its
-   review feed a clearer, more polished visual hierarchy. */
-@media (min-width: 760px) {
-    .student-grid {
-        align-items: stretch;
-    }
-
-    .student-grid > .dashboard-card {
-        height: 100%;
-    }
+/* Keep the dashboard navigation aligned with the shared site header styles.
+   These rules load after role-page.css, which has legacy .top-nav overrides. */
+.site-header .top-nav {
+    width: min(1200px, 100%);
+    min-height: 76px;
+    padding: 1rem 2rem;
+    gap: 2rem;
 }
 
-.student-grid .activity-card {
-    border: 1px solid rgba(37, 99, 235, .14);
-    background: linear-gradient(160deg, #fff 0%, #f8fbff 100%);
-    display: flex;
-    flex-direction: column;
-}
-
-.student-grid .activity-card .card-heading {
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #e5edf6;
-}
-
-.student-grid .activity-card .card-heading p {
-    color: #64748b;
-    line-height: 1.55;
-}
-
-.student-grid .activity-card .review-list {
-    display: grid;
-    gap: .85rem;
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.student-grid .activity-card .review-item {
-    padding: 1rem;
-    border: 1px solid #e2eaf3;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .9);
-    box-shadow: 0 4px 14px rgba(30, 58, 138, .06);
-}
-
-.student-grid .activity-card .review-item-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: .75rem;
-}
-
-.student-grid .activity-card .review-item-heading h3 {
-    margin: 0;
-    color: #1e3a8a;
-    font-size: 1rem;
-    line-height: 1.4;
-}
-
-.student-grid .activity-card .review-item > p {
-    margin: .75rem 0;
-    color: #475569;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.student-grid .activity-card .review-meta {
-    display: flex;
-    flex-wrap: wrap;
+.site-header .top-nav ul {
     align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    padding-top: .75rem;
-    border-top: 1px solid #edf2f7;
+    justify-content: flex-end;
+    gap: clamp(1rem, 2.5vw, 2rem);
 }
 
-.student-grid .activity-card .review-meta time {
-    color: #78889a;
-    font-size: .82rem;
+.site-header .top-nav a,
+.site-header .top-nav .logout-button {
+    color: #52657b;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
-.student-grid .activity-card .empty-state {
-    flex: 1;
-    display: grid;
-    align-content: center;
-    min-height: 9rem;
-    margin-top: 1rem;
-    border-color: #bfdbfe;
-    background: #f4f8ff;
-    text-align: center;
+.site-header .top-nav .logout-button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1rem;
+    border: 1px solid #d5e0eb;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
 }
 
-.student-grid .activity-card .review-pagination {
-    margin-top: auto;
+.site-header .top-nav a:hover,
+.site-header .top-nav a:focus-visible,
+.site-header .top-nav a[aria-current="page"],
+.site-header .top-nav .logout-button:hover {
+    color: #1769aa;
+}
+
+.site-header .top-nav a:focus-visible,
+.site-header .top-nav .logout-button:focus-visible {
+    outline: 3px solid #f4b942;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .site-header .top-nav {
+        min-height: auto;
+        padding: 1rem 1.25rem;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .site-header .top-nav ul {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.7rem 1.1rem;
+    }
+
+    .site-header .top-nav a,
+    .site-header .top-nav .logout-button {
+        font-size: 0.87rem;
+    }
 }
