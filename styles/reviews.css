@@ -108,7 +108,7 @@
 .search-results h3 { margin: 0 0 .75rem; color: #173b68; font-size: 1.05rem; }
 
 .student-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 1.1rem; }
-.student-grid > .dashboard-card { display: flex; height: 100%; flex-direction: column; }
+.student-grid > .dashboard-card { display: flex; height: 100%; flex-direction: column; padding-bottom: 15px;}
 .student-grid .dashboard-form { gap: .75rem; margin-top: 1rem; }
 .student-grid .review-form-card .card-heading > p, .student-grid .activity-card .card-heading > p { font-size: .88rem; line-height: 1.5; }
 .student-grid .review-form-card textarea { min-height: 96px; }
