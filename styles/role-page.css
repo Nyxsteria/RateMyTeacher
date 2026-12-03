@@ -1,11 +1,14 @@
+        .dashboard-card{padding-top: 5%;}
         .dashboard-shell{width:min(1200px,92%);margin:2.5rem auto 4rem;color:#111827}
         .dashboard-heading{margin-bottom:1.5rem;color:#fff}
         .dashboard-heading h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:.4rem}
         .dashboard-heading p{color:#eef2ff}
         .dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.25rem;align-items:start}
+        .dashboard-grid.student-grid{padding-top: 5%;}
         .dashboard-card{background:rgba(255,255,255,.97);border-radius:18px;padding:1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.15)}
         .dashboard-card h2{color:#1e3a8a;margin-bottom:.5rem;font-size:1.35rem}
         .dashboard-card>p,.muted{color:#5b6472;line-height:1.55}
+        .dashboard-card.activity-card{display:grid;gap:.9rem;height: 95%;}
         .section-label{display:inline-block;margin-bottom:.55rem;color:#2563eb;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
         .dashboard-form{display:grid;gap:.9rem;margin-top:1.1rem}
         .dashboard-form label{display:grid;gap:.35rem;color:#273449;font-weight:600}
