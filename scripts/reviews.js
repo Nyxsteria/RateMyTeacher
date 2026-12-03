@@ -35,61 +35,61 @@ if (form) {
     });
 }
 
-// Keep the student activity panel compact by showing three reviews per page.
-const reviewList = document.getElementById('student-review-list');
+// Keep review lists compact by showing only three reviews at a time.
+function addReviewPagination(reviewList, label) {
+    if (!reviewList) return;
 
-if (reviewList) {
     const reviews = Array.from(reviewList.children);
     const pageSize = 3;
+    if (reviews.length <= pageSize) return;
 
-    if (reviews.length > pageSize) {
-        const controls = document.createElement('nav');
-        controls.className = 'review-pagination';
-        controls.setAttribute('aria-label', 'Your review pages');
+    const controls = document.createElement('nav');
+    controls.className = 'review-pagination';
+    controls.setAttribute('aria-label', label);
 
-        const previousButton = document.createElement('button');
-        previousButton.className = 'pagination-button';
-        previousButton.type = 'button';
-        previousButton.textContent = 'Previous';
-        previousButton.disabled = true;
+    const previousButton = document.createElement('button');
+    previousButton.className = 'pagination-button';
+    previousButton.type = 'button';
+    previousButton.textContent = 'Previous';
 
-        const pageStatus = document.createElement('span');
-        pageStatus.className = 'pagination-status';
-        pageStatus.setAttribute('aria-live', 'polite');
+    const pageStatus = document.createElement('span');
+    pageStatus.className = 'pagination-status';
+    pageStatus.setAttribute('aria-live', 'polite');
 
-        const nextButton = document.createElement('button');
-        nextButton.className = 'pagination-button';
-        nextButton.type = 'button';
-        nextButton.textContent = 'Next 3';
+    const nextButton = document.createElement('button');
+    nextButton.className = 'pagination-button';
+    nextButton.type = 'button';
+    nextButton.textContent = 'Next 3';
 
-        controls.append(previousButton, pageStatus, nextButton);
-        reviewList.after(controls);
+    controls.append(previousButton, pageStatus, nextButton);
+    reviewList.after(controls);
 
-        let page = 0;
-        const renderPage = () => {
-            const first = page * pageSize;
-            reviews.forEach((review, index) => {
-                review.hidden = index < first || index >= first + pageSize;
-            });
-            previousButton.disabled = page === 0;
-            nextButton.disabled = first + pageSize >= reviews.length;
-            const start = first + 1;
-            const end = Math.min(first + pageSize, reviews.length);
-            pageStatus.textContent = `${start}–${end} of ${reviews.length}`;
-        };
-
-        previousButton.addEventListener('click', () => {
-            if (page > 0) {
-                page -= 1;
-                renderPage();
-            }
+    let page = 0;
+    const renderPage = () => {
+        const first = page * pageSize;
+        reviews.forEach((review, index) => {
+            review.hidden = index < first || index >= first + pageSize;
         });
-        nextButton.addEventListener('click', () => {
-            if ((page + 1) * pageSize < reviews.length) {
-                page += 1;
-                renderPage();
-            }
-        });
-        renderPage();
-    }
+        previousButton.disabled = page === 0;
+        nextButton.disabled = first + pageSize >= reviews.length;
+        pageStatus.textContent = `${first + 1}–${Math.min(first + pageSize, reviews.length)} of ${reviews.length}`;
+    };
+
+    previousButton.addEventListener('click', () => {
+        if (page > 0) {
+            page -= 1;
+            renderPage();
+        }
+    });
+    nextButton.addEventListener('click', () => {
+        if ((page + 1) * pageSize < reviews.length) {
+            page += 1;
+            renderPage();
+        }
+    });
+    renderPage();
 }
+
+addReviewPagination(document.getElementById('student-review-list'), 'Your review pages');
+const teacherReviewSection = document.querySelector('[aria-labelledby="teacher-reviews-heading"]');
+addReviewPagination(teacherReviewSection?.querySelector('.review-list'), 'Reviews about you pages');
