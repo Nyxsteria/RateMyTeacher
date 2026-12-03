@@ -35,6 +35,10 @@ body {
         url("../images/classroom.jpg") center / cover no-repeat fixed;
 }
 
+header{
+    background-color: white;
+}
+
 .site-header {
     width: 100%;
     background: rgba(255, 255, 255, 0.97);
