@@ -1,53 +1,97 @@
 
-/* Pagination controls for student and teacher review lists. */
-.review-list > li[hidden] {
-    display: none !important;
+/* Keep the student activity panel aligned with the review form and give its
+   review feed a clearer, more polished visual hierarchy. */
+@media (min-width: 760px) {
+    .student-grid {
+        align-items: stretch;
+    }
+
+    .student-grid > .dashboard-card {
+        height: 100%;
+    }
 }
 
-.review-pagination {
+.student-grid .activity-card {
+    border: 1px solid rgba(37, 99, 235, .14);
+    border-top: 4px solid #3b82f6;
+    background: linear-gradient(160deg, #fff 0%, #f8fbff 100%);
     display: flex;
-    align-items: center;
+    flex-direction: column;
+}
+
+.student-grid .activity-card .card-heading {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5edf6;
+}
+
+.student-grid .activity-card .card-heading p {
+    color: #64748b;
+    line-height: 1.55;
+}
+
+.student-grid .activity-card .review-list {
+    display: grid;
+    gap: .85rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.student-grid .activity-card .review-item {
+    padding: 1rem;
+    border: 1px solid #e2eaf3;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 4px 14px rgba(30, 58, 138, .06);
+}
+
+.student-grid .activity-card .review-item-heading {
+    display: flex;
+    align-items: flex-start;
     justify-content: space-between;
     gap: .75rem;
-    margin-top: 1rem;
-    padding-top: .9rem;
-    border-top: 1px solid #e8eef4;
 }
 
-.pagination-status {
+.student-grid .activity-card .review-item-heading h3 {
+    margin: 0;
+    color: #1e3a8a;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.student-grid .activity-card .review-item > p {
+    margin: .75rem 0;
+    color: #475569;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.student-grid .activity-card .review-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding-top: .75rem;
+    border-top: 1px solid #edf2f7;
+}
+
+.student-grid .activity-card .review-meta time {
     color: #78889a;
     font-size: .82rem;
-    font-variant-numeric: tabular-nums;
 }
 
-.pagination-button {
-    min-height: 38px;
-    padding: .5rem .9rem;
-    color: #1769aa;
-    background: #f3f8fc;
-    border: 1px solid #d9e7f2;
-    border-radius: 999px;
-    font: inherit;
-    font-size: .82rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+.student-grid .activity-card .empty-state {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    min-height: 9rem;
+    margin-top: 1rem;
+    border-color: #bfdbfe;
+    background: #f4f8ff;
+    text-align: center;
 }
 
-.pagination-button:hover:not(:disabled) {
-    color: #fff;
-    background: #1769aa;
-    border-color: #1769aa;
-}
-
-.pagination-button:focus-visible {
-    outline: 3px solid #f4b942;
-    outline-offset: 3px;
-}
-
-.pagination-button:disabled {
-    color: #9aa8b6;
-    background: #f7f9fb;
-    border-color: #e6ecf2;
-    cursor: not-allowed;
+.student-grid .activity-card .review-pagination {
+    margin-top: auto;
 }
