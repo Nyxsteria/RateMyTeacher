@@ -26,6 +26,7 @@ $searchFirst = trim((string) ($_GET['first_name'] ?? ''));
 $searchLast = trim((string) ($_GET['last_name'] ?? ''));
 $searchPerformed = $searchFirst !== '' || $searchLast !== '';
 $pageError = '';
+$nameLength = static fn (string $value): int => function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
 
 try {
     require __DIR__ . '/../php/db.php';
@@ -59,7 +60,7 @@ try {
         $ownReviews = $ownReviewQuery->fetchAll();
     }
 
-    if ($searchPerformed && $searchFirst !== '' && mb_strlen($searchFirst, 'UTF-8') <= 100 && mb_strlen($searchLast, 'UTF-8') <= 100) {
+    if ($searchPerformed && $searchFirst !== '' && $nameLength($searchFirst) <= 100 && $nameLength($searchLast) <= 100) {
         $searchQuery = $pdo->prepare(
             "SELECT r.id, r.rating, r.comment, r.created_at,
                     u.first_name AS teacher_first_name, u.last_name AS teacher_last_name
@@ -100,7 +101,7 @@ try {
     <title>Reviews | RateMyTeacher</title>
 </head>
 <body>
-<header>
+<header class="site-header">
     <nav class="top-nav" aria-label="Main navigation">
         <a class="brand" href="home.php">RateMyTeacher</a>
         <ul>
@@ -118,7 +119,7 @@ try {
 
 <main class="dashboard-shell">
     <section class="dashboard-heading" aria-labelledby="welcome-heading">
-        <span class="section-label" style="color:#bfdbfe">Your dashboard</span>
+        <span class="section-label">Your dashboard</span>
         <h1 id="welcome-heading">Welcome back, <?= $escape($firstName) ?>.</h1>
         <p>You’re signed in as a <strong><?= $escape($role) ?></strong>. Share constructive feedback or search published reviews.</p>
     </section>
@@ -128,14 +129,16 @@ try {
     <?php endif; ?>
 
     <section class="dashboard-card search-card" aria-labelledby="search-heading">
-        <span class="section-label">Explore feedback</span>
-        <h2 id="search-heading">Search teacher reviews</h2>
-        <p>Search by first name, and add a last name to narrow the results. Only published reviews appear here.</p>
+        <div class="card-heading">
+            <span class="section-label">Explore feedback</span>
+            <h2 id="search-heading">Search teacher reviews</h2>
+            <p>Search by first name, and add a last name to narrow the results. Only published reviews appear here.</p>
+        </div>
         <form class="dashboard-form search-form" action="home.php" method="get">
             <label for="search-first-name">Teacher first name
                 <input id="search-first-name" name="first_name" type="search" maxlength="100" value="<?= $escape($searchFirst) ?>" placeholder="e.g. Alex" required>
             </label>
-            <label for="search-last-name">Last name (optional)
+            <label for="search-last-name">Last name <span class="field-hint">(optional)</span>
                 <input id="search-last-name" name="last_name" type="search" maxlength="100" value="<?= $escape($searchLast) ?>" placeholder="e.g. Taylor">
             </label>
             <button class="action-button" type="submit">Search reviews</button>
@@ -168,9 +171,11 @@ try {
 
     <?php if ($isTeacher): ?>
         <section class="dashboard-card activity-card" aria-labelledby="teacher-reviews-heading">
-            <span class="section-label">Your feedback</span>
-            <h2 id="teacher-reviews-heading">Reviews about you</h2>
-            <p>Reviews are held as pending until they are accepted for publication.</p>
+            <div class="card-heading">
+                <span class="section-label">Your feedback</span>
+                <h2 id="teacher-reviews-heading">Reviews about you</h2>
+                <p>Reviews are held as pending until they are accepted for publication.</p>
+            </div>
             <?php if ($ownReviews === []): ?>
                 <p class="empty-state" role="status">You don’t have any reviews yet.</p>
             <?php else: ?>
@@ -192,10 +197,12 @@ try {
         </section>
     <?php else: ?>
         <section class="dashboard-grid student-grid" aria-label="Student dashboard">
-            <article class="dashboard-card">
-                <span class="section-label">Share feedback</span>
-                <h2>Write a teacher review</h2>
-                <p>Keep feedback specific, respectful, and focused on your learning experience. New submissions are pending until accepted.</p>
+            <article class="dashboard-card review-form-card">
+                <div class="card-heading">
+                    <span class="section-label">Share feedback</span>
+                    <h2>Write a teacher review</h2>
+                    <p>Keep feedback specific, respectful, and focused on your learning experience. New submissions are pending until accepted.</p>
+                </div>
                 <form id="review-form" class="dashboard-form" action="../php/submit-review.php" method="post">
                     <input type="hidden" name="csrf_token" value="<?= $escape((string) $_SESSION['csrf_token']) ?>">
                     <label for="teacher-id">Teacher
@@ -228,9 +235,11 @@ try {
             </article>
 
             <article class="dashboard-card activity-card">
-                <span class="section-label">Your activity</span>
-                <h2>Your reviews</h2>
-                <p>Pending reviews are visible only to you and the reviewed teacher; accepted reviews can appear in search.</p>
+                <div class="card-heading">
+                    <span class="section-label">Your activity</span>
+                    <h2>Your reviews</h2>
+                    <p>Pending reviews are visible only to you and the reviewed teacher; accepted reviews can appear in search.</p>
+                </div>
                 <?php if ($ownReviews === []): ?>
                     <p id="student-empty-state" class="empty-state" role="status">Your submitted reviews will appear here.</p>
                 <?php else: ?>
@@ -243,9 +252,10 @@ try {
                                         <span class="rating-badge"><?= (int) $review['rating'] ?>/5</span>
                                     </header>
                                     <p><?= nl2br($escape((string) $review['comment'])) ?></p>
-                                    <p><span class="status-badge status-<?= $escape((string) $review['status']) ?>"><?= $escape(ucfirst((string) $review['status'])) ?></span>
+                                    <div class="review-meta">
+                                        <span class="status-badge status-<?= $escape((string) $review['status']) ?>"><?= $escape(ucfirst((string) $review['status'])) ?></span>
                                         <time datetime="<?= $escape((string) $review['created_at']) ?>">Submitted <?= $escape(date('F j, Y', strtotime((string) $review['created_at']))) ?></time>
-                                    </p>
+                                    </div>
                                 </article>
                             </li>
                         <?php endforeach; ?>
