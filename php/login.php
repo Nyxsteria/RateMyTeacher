@@ -44,7 +44,16 @@ try {
     $stmt->execute([$email, $role, 'Active']);
     $user = $stmt->fetch();
 
-    if (!$user || !password_verify($password, (string) $user['password'])) {
+    // Only accept recognized password hashes. This prevents a plaintext,
+    // empty, truncated, or otherwise malformed database value from being
+    // treated as a valid credential. Such accounts must reset their password.
+    $storedHash = is_array($user) && is_string($user['password'] ?? null)
+        ? $user['password']
+        : '';
+    $hashInfo = $storedHash !== '' ? password_get_info($storedHash) : ['algo' => null];
+    $hasValidHash = isset($hashInfo['algo']) && $hashInfo['algo'] !== null;
+
+    if (!$user || !$hasValidHash || !password_verify($password, $storedHash)) {
         jsonRespond(401, ['success' => false, 'message' => 'Email address, password or account type is incorrect.']);
     }
 
