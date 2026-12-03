@@ -6,6 +6,7 @@
         .dashboard-card{background:rgba(255,255,255,.97);border-radius:18px;padding:1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.15)}
         .dashboard-card h2{color:#1e3a8a;margin-bottom:.5rem;font-size:1.35rem}
         .dashboard-card>p,.muted{color:#5b6472;line-height:1.55}
+        .dashboard-card.activity-card{padding-top:10px}
         .section-label{display:inline-block;margin-bottom:.55rem;color:#2563eb;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
         .dashboard-form{display:grid;gap:.9rem;margin-top:1.1rem}
         .dashboard-form label{display:grid;gap:.35rem;color:#273449;font-weight:600}
