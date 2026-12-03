@@ -34,3 +34,62 @@ if (form) {
         }
     });
 }
+
+// Keep the student activity panel compact by showing three reviews per page.
+const reviewList = document.getElementById('student-review-list');
+
+if (reviewList) {
+    const reviews = Array.from(reviewList.children);
+    const pageSize = 3;
+
+    if (reviews.length > pageSize) {
+        const controls = document.createElement('nav');
+        controls.className = 'review-pagination';
+        controls.setAttribute('aria-label', 'Your review pages');
+
+        const previousButton = document.createElement('button');
+        previousButton.className = 'pagination-button';
+        previousButton.type = 'button';
+        previousButton.textContent = 'Previous';
+        previousButton.disabled = true;
+
+        const pageStatus = document.createElement('span');
+        pageStatus.className = 'pagination-status';
+        pageStatus.setAttribute('aria-live', 'polite');
+
+        const nextButton = document.createElement('button');
+        nextButton.className = 'pagination-button';
+        nextButton.type = 'button';
+        nextButton.textContent = 'Next 3';
+
+        controls.append(previousButton, pageStatus, nextButton);
+        reviewList.after(controls);
+
+        let page = 0;
+        const renderPage = () => {
+            const first = page * pageSize;
+            reviews.forEach((review, index) => {
+                review.hidden = index < first || index >= first + pageSize;
+            });
+            previousButton.disabled = page === 0;
+            nextButton.disabled = first + pageSize >= reviews.length;
+            const start = first + 1;
+            const end = Math.min(first + pageSize, reviews.length);
+            pageStatus.textContent = `${start}–${end} of ${reviews.length}`;
+        };
+
+        previousButton.addEventListener('click', () => {
+            if (page > 0) {
+                page -= 1;
+                renderPage();
+            }
+        });
+        nextButton.addEventListener('click', () => {
+            if ((page + 1) * pageSize < reviews.length) {
+                page += 1;
+                renderPage();
+            }
+        });
+        renderPage();
+    }
+}
