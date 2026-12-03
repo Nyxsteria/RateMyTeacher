@@ -9,21 +9,95 @@ if (($_SESSION['logged_in'] ?? false) !== true) {
     exit;
 }
 
+$role = (string) ($_SESSION['role'] ?? '');
+if (!in_array($role, ['Student', 'Teacher'], true)) {
+    http_response_code(403);
+    exit('This account cannot access the review dashboard.');
+}
+
 $firstName = (string) ($_SESSION['first_name'] ?? $_SESSION['username'] ?? 'User');
-$role = (string) ($_SESSION['role'] ?? 'Student');
 $isTeacher = $role === 'Teacher';
-$escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+$userId = (int) ($_SESSION['user_id'] ?? 0);
+$escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$teachers = [];
+$ownReviews = [];
+$searchResults = [];
+$searchFirst = trim((string) ($_GET['first_name'] ?? ''));
+$searchLast = trim((string) ($_GET['last_name'] ?? ''));
+$searchPerformed = $searchFirst !== '' || $searchLast !== '';
+$pageError = '';
+
+try {
+    require __DIR__ . '/../php/db.php';
+
+    if (!$isTeacher) {
+        $teacherQuery = $pdo->query(
+            "SELECT id, first_name, last_name
+             FROM users
+             WHERE role = 'Teacher' AND account_status = 'Active'
+             ORDER BY first_name, last_name"
+        );
+        $teachers = $teacherQuery->fetchAll();
+
+        $ownReviewQuery = $pdo->prepare(
+            'SELECT r.rating, r.comment, r.status, r.created_at, u.first_name, u.last_name
+             FROM teacher_reviews AS r
+             JOIN users AS u ON u.id = r.teacher_user_id
+             WHERE r.student_user_id = ?
+             ORDER BY r.created_at DESC'
+        );
+        $ownReviewQuery->execute([$userId]);
+        $ownReviews = $ownReviewQuery->fetchAll();
+    } else {
+        $ownReviewQuery = $pdo->prepare(
+            'SELECT r.rating, r.comment, r.status, r.created_at
+             FROM teacher_reviews AS r
+             WHERE r.teacher_user_id = ?
+             ORDER BY r.created_at DESC'
+        );
+        $ownReviewQuery->execute([$userId]);
+        $ownReviews = $ownReviewQuery->fetchAll();
+    }
+
+    if ($searchPerformed && $searchFirst !== '' && mb_strlen($searchFirst, 'UTF-8') <= 100 && mb_strlen($searchLast, 'UTF-8') <= 100) {
+        $searchQuery = $pdo->prepare(
+            "SELECT r.id, r.rating, r.comment, r.created_at,
+                    u.first_name AS teacher_first_name, u.last_name AS teacher_last_name
+             FROM teacher_reviews AS r
+             JOIN users AS u ON u.id = r.teacher_user_id
+             WHERE u.role = 'Teacher'
+               AND u.account_status = 'Active'
+               AND r.status = 'accepted'
+               AND u.first_name LIKE ?
+               AND (? = '' OR u.last_name LIKE ?)
+             ORDER BY u.first_name, u.last_name, r.created_at DESC
+             LIMIT 100"
+        );
+        $firstPattern = '%' . $searchFirst . '%';
+        $lastPattern = '%' . $searchLast . '%';
+        $searchQuery->execute([$firstPattern, $searchLast, $lastPattern]);
+        $searchResults = $searchQuery->fetchAll();
+    } elseif ($searchPerformed) {
+        $pageError = $searchFirst === ''
+            ? 'Enter a teacher’s first name to search.'
+            : 'Name fields must be 100 characters or fewer.';
+    }
+} catch (Throwable $e) {
+    error_log('Review dashboard load failed: ' . $e->getMessage());
+    $pageError = 'Review data could not be loaded. Check the database connection and try again.';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Your RateMyTeacher dashboard for sharing and reviewing teacher feedback.">
+    <meta name="description" content="Write and search thoughtful teacher reviews on RateMyTeacher.">
     <link rel="stylesheet" href="../styles/styles.css">
-    <link rel ='stylesheet' href="../styles/role-page.css">
-    <title>Dashboard | RateMyTeacher</title>
-    
+    <link rel="stylesheet" href="../styles/role-page.css">
+    <link rel="stylesheet" href="../styles/reviews.css">
+    <script src="../scripts/reviews.js" defer></script>
+    <title>Reviews | RateMyTeacher</title>
 </head>
 <body>
 <header>
@@ -32,60 +106,108 @@ $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOT
         <ul>
             <li><a href="home.php" aria-current="page">Dashboard</a></li>
             <li><a href="profile.php">Profile</a></li>
-            <li><a href="../php/logout.php">Log out</a></li>
+            <li>
+                <form action="../php/logout.php" method="post" class="logout-form">
+                    <input type="hidden" name="csrf_token" value="<?= $escape((string) $_SESSION['csrf_token']) ?>">
+                    <button type="submit" class="logout-button">Log out</button>
+                </form>
+            </li>
         </ul>
     </nav>
 </header>
+
 <main class="dashboard-shell">
     <section class="dashboard-heading" aria-labelledby="welcome-heading">
         <span class="section-label" style="color:#bfdbfe">Your dashboard</span>
         <h1 id="welcome-heading">Welcome back, <?= $escape($firstName) ?>.</h1>
-        <p>You’re signed in as a <strong><?= $escape($role) ?></strong>. Use RateMyTeacher to share constructive feedback and support better teaching.</p>
+        <p>You’re signed in as a <strong><?= $escape($role) ?></strong>. Share constructive feedback or search published reviews.</p>
+    </section>
+
+    <?php if ($pageError !== ''): ?>
+        <p class="notice" role="alert"><?= $escape($pageError) ?></p>
+    <?php endif; ?>
+
+    <section class="dashboard-card search-card" aria-labelledby="search-heading">
+        <span class="section-label">Explore feedback</span>
+        <h2 id="search-heading">Search teacher reviews</h2>
+        <p>Search by first name, and add a last name to narrow the results. Only published reviews appear here.</p>
+        <form class="dashboard-form search-form" action="home.php" method="get">
+            <label for="search-first-name">Teacher first name
+                <input id="search-first-name" name="first_name" type="search" maxlength="100" value="<?= $escape($searchFirst) ?>" placeholder="e.g. Alex" required>
+            </label>
+            <label for="search-last-name">Last name (optional)
+                <input id="search-last-name" name="last_name" type="search" maxlength="100" value="<?= $escape($searchLast) ?>" placeholder="e.g. Taylor">
+            </label>
+            <button class="action-button" type="submit">Search reviews</button>
+        </form>
+
+        <?php if ($searchPerformed && $pageError === ''): ?>
+            <div class="search-results" aria-live="polite">
+                <h3>Search results</h3>
+                <?php if ($searchResults === []): ?>
+                    <p class="empty-state" role="status">No published reviews matched that teacher name.</p>
+                <?php else: ?>
+                    <ul class="review-list">
+                        <?php foreach ($searchResults as $review): ?>
+                            <li>
+                                <article class="review-item">
+                                    <header class="review-item-heading">
+                                        <h4><?= $escape(trim((string) $review['teacher_first_name'] . ' ' . (string) $review['teacher_last_name'])) ?></h4>
+                                        <span class="rating-badge"><?= (int) $review['rating'] ?>/5</span>
+                                    </header>
+                                    <p><?= nl2br($escape((string) $review['comment'])) ?></p>
+                                    <time datetime="<?= $escape((string) $review['created_at']) ?>">Published <?= $escape(date('F j, Y', strtotime((string) $review['created_at']))) ?></time>
+                                </article>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
     </section>
 
     <?php if ($isTeacher): ?>
-        <section class="dashboard-grid" aria-label="Teacher dashboard">
-            <article class="dashboard-card">
-                <span class="section-label">Teacher tools</span>
-                <h2>Review feedback</h2>
-                <p>Read student reviews and respond when a review needs changes. A returned comment should explain what the student needs to revise.</p>
-                <ol class="workflow-list">
-                    <li>Read the review and check it follows the community guidelines.</li>
-                    <li>Approve it for publication, or reject/return it with a clear comment.</li>
-                    <li>The student can see the decision and edit a returned review.</li>
-                </ol>
-                <div class="notice">Review moderation will become available when the reviews database and moderation endpoint are connected.</div>
-            </article>
-            <article class="dashboard-card">
-                <span class="section-label">Moderation queue</span>
-                <h2>Reviews awaiting your attention</h2>
-                <p class="muted">The database-backed review queue will appear here.</p>
-                <div class="empty-state" role="status">No review records are connected yet.</div>
-                <form class="dashboard-form" aria-label="Review moderation controls">
-                    <label for="teacher-response">Comment to the student
-                        <textarea id="teacher-response" name="teacher_comment" placeholder="Explain what should be changed before resubmission." disabled></textarea>
-                    </label>
-                    <div class="action-row">
-                        <button class="action-button" type="button" disabled>Approve review</button>
-                        <button class="action-button danger" type="button" disabled>Reject and return</button>
-                    </div>
-                </form>
-            </article>
+        <section class="dashboard-card activity-card" aria-labelledby="teacher-reviews-heading">
+            <span class="section-label">Your feedback</span>
+            <h2 id="teacher-reviews-heading">Reviews about you</h2>
+            <p>Reviews are held as pending until they are accepted for publication.</p>
+            <?php if ($ownReviews === []): ?>
+                <p class="empty-state" role="status">You don’t have any reviews yet.</p>
+            <?php else: ?>
+                <ul class="review-list">
+                    <?php foreach ($ownReviews as $review): ?>
+                        <li>
+                            <article class="review-item">
+                                <header class="review-item-heading">
+                                    <span class="rating-badge"><?= (int) $review['rating'] ?>/5</span>
+                                    <span class="status-badge status-<?= $escape((string) $review['status']) ?>"><?= $escape(ucfirst((string) $review['status'])) ?></span>
+                                </header>
+                                <p><?= nl2br($escape((string) $review['comment'])) ?></p>
+                                <time datetime="<?= $escape((string) $review['created_at']) ?>">Submitted <?= $escape(date('F j, Y', strtotime((string) $review['created_at']))) ?></time>
+                            </article>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
         </section>
     <?php else: ?>
-        <section class="dashboard-grid" aria-label="Student dashboard">
+        <section class="dashboard-grid student-grid" aria-label="Student dashboard">
             <article class="dashboard-card">
                 <span class="section-label">Share feedback</span>
                 <h2>Write a teacher review</h2>
-                <p>Keep feedback specific, respectful, and focused on your learning experience. Your review can be edited if a teacher returns it with a comment.</p>
-                <form class="dashboard-form" aria-label="New teacher review">
+                <p>Keep feedback specific, respectful, and focused on your learning experience. New submissions are pending until accepted.</p>
+                <form id="review-form" class="dashboard-form" action="../php/submit-review.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= $escape((string) $_SESSION['csrf_token']) ?>">
                     <label for="teacher-id">Teacher
-                        <select id="teacher-id" name="teacher_id" required disabled>
-                            <option value="">Teacher choices will load from the database</option>
+                        <select id="teacher-id" name="teacher_id" required <?= $teachers === [] ? 'disabled' : '' ?>>
+                            <option value="">Choose a teacher</option>
+                            <?php foreach ($teachers as $teacher): ?>
+                                <option value="<?= (int) $teacher['id'] ?>"><?= $escape(trim((string) $teacher['first_name'] . ' ' . (string) $teacher['last_name'])) ?></option>
+                            <?php endforeach; ?>
                         </select>
                     </label>
                     <label for="review-rating">Overall rating
-                        <select id="review-rating" name="rating" required disabled>
+                        <select id="review-rating" name="rating" required>
                             <option value="">Choose a rating</option>
                             <option value="5">5 — Excellent</option>
                             <option value="4">4 — Very good</option>
@@ -95,26 +217,40 @@ $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOT
                         </select>
                     </label>
                     <label for="review-comment">Your review
-                        <textarea id="review-comment" name="comment" minlength="20" maxlength="3000" placeholder="Describe your experience and what helped or could be improved." required disabled></textarea>
+                        <textarea id="review-comment" name="comment" minlength="20" maxlength="3000" placeholder="Describe your experience and what helped or could be improved." required></textarea>
                     </label>
-                    <button class="action-button" type="button" disabled>Submit review</button>
+                    <button id="submit-review" class="action-button" type="submit" <?= $teachers === [] ? 'disabled' : '' ?>>Submit review</button>
+                    <p id="review-message" class="form-message" role="status" aria-live="polite"></p>
                 </form>
-                <div class="notice">This is the review form layout. Submission will be enabled after the database schema and secure review handler are connected.</div>
+                <?php if ($teachers === []): ?>
+                    <p class="notice">No active teacher accounts are available to review yet.</p>
+                <?php endif; ?>
             </article>
-            <article class="dashboard-card">
+
+            <article class="dashboard-card activity-card">
                 <span class="section-label">Your activity</span>
                 <h2>Your reviews</h2>
-                <p>Track each review’s status. If a teacher returns one for changes, you’ll see their comment and be able to edit and resubmit it.</p>
-                <div class="empty-state" role="status">Your submitted reviews will appear here once connected to the database.</div>
-                <div class="dashboard-form" aria-label="Review editing placeholder">
-                    <label for="edit-review-comment">Edit a returned review
-                        <textarea id="edit-review-comment" name="edited_comment" placeholder="Select one of your returned reviews to edit it." disabled></textarea>
-                    </label>
-                    <div class="action-row">
-                        <button class="action-button secondary" type="button" disabled>Save changes</button>
-                        <button class="action-button" type="button" disabled>Resubmit for review</button>
-                    </div>
-                </div>
+                <p>Pending reviews are visible only to you and the reviewed teacher; accepted reviews can appear in search.</p>
+                <?php if ($ownReviews === []): ?>
+                    <p id="student-empty-state" class="empty-state" role="status">Your submitted reviews will appear here.</p>
+                <?php else: ?>
+                    <ul id="student-review-list" class="review-list">
+                        <?php foreach ($ownReviews as $review): ?>
+                            <li>
+                                <article class="review-item">
+                                    <header class="review-item-heading">
+                                        <h3><?= $escape(trim((string) $review['first_name'] . ' ' . (string) $review['last_name'])) ?></h3>
+                                        <span class="rating-badge"><?= (int) $review['rating'] ?>/5</span>
+                                    </header>
+                                    <p><?= nl2br($escape((string) $review['comment'])) ?></p>
+                                    <p><span class="status-badge status-<?= $escape((string) $review['status']) ?>"><?= $escape(ucfirst((string) $review['status'])) ?></span>
+                                        <time datetime="<?= $escape((string) $review['created_at']) ?>">Submitted <?= $escape(date('F j, Y', strtotime((string) $review['created_at']))) ?></time>
+                                    </p>
+                                </article>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
             </article>
         </section>
     <?php endif; ?>
