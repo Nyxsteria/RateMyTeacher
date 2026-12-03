@@ -195,6 +195,19 @@ nav a:hover{
         0 10px 20px rgba(37,99,235,.25);
 }
 
+footer{
+    margin-top:4rem;
+    padding:2rem;
+    text-align:center;
+    color:#2563eb;
+    font-size:.9rem;
+    background-color: white;
+    transform: translateY(99%);
+    font-weight: 600;
+}
+
+
+
 /* ==========================================
    MOBILE
 ========================================== */
