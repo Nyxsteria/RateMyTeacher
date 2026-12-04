@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Administrator sign in for RateMyTeacher.">
+    <title>Administrator sign in | RateMyTeacher</title>
+    <link rel="stylesheet" href="../styles/login.css">
+    <script src="../scripts/admin-login.js" defer></script>
+</head>
+<body>
+    <div class="background-overlay">
+        <main class="login-card">
+            <div class="login-content">
+                <p class="site-title">RATE MY TEACHER</p>
+                <h1>Administrator sign in</h1>
+                <p class="subtitle">Use your provisioned administrator account to access moderation and reports.</p>
+                <form id="admin-login-form" action="../php/admin-login.php" method="post">
+                    <input type="hidden" name="csrf_token" id="csrf-token-admin" value="">
+                    <label for="email">Email address</label>
+                    <div class="input-box"><input id="email" name="email" type="email" autocomplete="username" maxlength="255" required></div>
+                    <label for="password">Password</label>
+                    <div class="input-box"><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+                    <button class="login-btn" type="submit">Sign in</button>
+                </form>
+                <p id="admin-login-message" class="form-message" role="alert" aria-live="polite"></p>
+                <div class="divider"></div>
+                <p class="account-links"><a href="login.html">Return to user sign in</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
