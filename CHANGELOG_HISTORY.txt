@@ -1,0 +1,1 @@
+- 2026-12-04 — Added development documentation in `CHANGELOG.md`, authored by Nyxsteria. Documented the administration and self-service account feature commits, baseline feature areas, implementation decisions, how functions operate, limitations, improvements, and exact verified commit references.
