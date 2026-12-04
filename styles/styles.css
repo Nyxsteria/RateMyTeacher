@@ -91,9 +91,30 @@ header{
 
 .top-nav a:focus-visible,
 .cta-button:focus-visible,
-.text-link:focus-visible {
+.text-link:focus-visible,
+.logout-button:focus-visible {
     outline: 3px solid #f4b942;
     outline-offset: 4px;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.logout-button {
+    padding: 0;
+    color: #52657b;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 0.94rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 180ms ease;
+}
+
+.logout-button:hover {
+    color: var(--blue);
 }
 
 /* Landing page layout */
@@ -416,7 +437,8 @@ header{
         gap: 0.7rem 1.1rem;
     }
 
-    .top-nav a {
+    .top-nav a,
+    .logout-button {
         font-size: 0.87rem;
     }
 
