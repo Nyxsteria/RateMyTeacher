@@ -110,7 +110,7 @@ try {
             <li>
                 <form action="../php/logout.php" method="post" class="logout-form">
                     <input type="hidden" name="csrf_token" value="<?= $escape((string) $_SESSION['csrf_token']) ?>">
-                    <a type="submit" class="logout-button">Log out</button>
+                    <button type="submit" class="logout-button">Log out</button>
                 </form>
             </li>
         </ul>
