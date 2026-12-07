@@ -106,7 +106,7 @@ try {
         <a class="brand" href="home.php">RateMyTeacher</a>
         <ul>
             <li><a href="home.php" aria-current="page">Dashboard</a></li>
-            <li><a href="profile.php">Profile</a></li>
+            <li><a href="profile.php" class>Profile</a></li>
             <li>
                 <form action="../php/logout.php" method="post" class="logout-form">
                     <input type="hidden" name="csrf_token" value="<?= $escape((string) $_SESSION['csrf_token']) ?>">
