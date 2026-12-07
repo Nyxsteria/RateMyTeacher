@@ -379,6 +379,17 @@ header{
     font-size: 0.8rem;
 }
 
+
+.logout-button {
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-size: 0.94rem;
+    font-weight: 500;
+    cursor: pointer;
+    }
+
+
 @keyframes welcome-in {
     from {
         opacity: 0;
@@ -468,4 +479,19 @@ header{
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+
+
+.logout-button {
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-size: 0.94rem;
+    font-weight: 500;
+    cursor: pointer;
+    }
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
 }
